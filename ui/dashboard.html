@@ -268,7 +268,7 @@
     xhr.ontimeout=function(){state.online=false;};
     xhr.send(null);
   }
-  requestData();setInterval(requestData,300);
+  requestData();setInterval(requestData,100);
 
   function fmtInt(v){return Math.round(v).toString();}
   function fmt1(v){return (Math.round(v*10)/10).toFixed(1);}
@@ -333,7 +333,7 @@
     var rpm=safeNum(state.rpm,0),temp=safeNum(state.temp,0),oil=safeNum(state.oilPress,0),volt=safeNum(state.voltage,0),fuel=safeNum(state.fuel,0);
     eRpmGauge.set(rpm);eTempGauge.set(temp);
     var now=new Date().getTime();
-    if(now-lastText>130){lastText=now;updateTexts();}
+    if(now-lastText>60){lastText=now;updateTexts();}
     requestAnimationFrame(frame);
   }
   updateTexts();requestAnimationFrame(frame);
