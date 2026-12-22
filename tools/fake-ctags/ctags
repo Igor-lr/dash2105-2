@@ -1,0 +1,5 @@
+#!/bin/sh
+# Local build helper: the sketch declares functions before use, so Arduino's
+# automatic prototype generation is not needed. Accept the ctags call and
+# produce no prototypes.
+exit 0

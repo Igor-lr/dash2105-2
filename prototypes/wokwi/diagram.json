@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "author": "VAZ 2105 Dashboard",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_temp",
+      "top": -120,
+      "left": -200,
+      "attrs": { "value": "2048", "label": "Temp" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_oil",
+      "top": -120,
+      "left": -50,
+      "attrs": { "value": "2048", "label": "Oil" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_fuel",
+      "top": -120,
+      "left": 100,
+      "attrs": { "value": "2048", "label": "Fuel" }
+    },
+    {
+      "type": "wokwi-potentiometer",
+      "id": "pot_rpm",
+      "top": -120,
+      "left": 250,
+      "attrs": { "value": "2048", "label": "RPM Set" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_pullup_temp",
+      "top": 80,
+      "left": -200,
+      "attrs": { "value": "2200" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_pullup_oil",
+      "top": 80,
+      "left": -50,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r_pullup_fuel",
+      "top": 80,
+      "left": 100,
+      "attrs": { "value": "1000" }
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "esp:3V3.1", "r_pullup_temp:1", "red", [] ],
+    [ "r_pullup_temp:2", "pot_temp:VCC", "red", [] ],
+    [ "pot_temp:GND", "esp:GND.1", "black", [] ],
+    [ "pot_temp:SIG", "esp:4", "green", [] ],
+
+    [ "esp:3V3.1", "r_pullup_oil:1", "red", [] ],
+    [ "r_pullup_oil:2", "pot_oil:VCC", "red", [] ],
+    [ "pot_oil:GND", "esp:GND.1", "black", [] ],
+    [ "pot_oil:SIG", "esp:5", "green", [] ],
+
+    [ "esp:3V3.1", "r_pullup_fuel:1", "red", [] ],
+    [ "r_pullup_fuel:2", "pot_fuel:VCC", "red", [] ],
+    [ "pot_fuel:GND", "esp:GND.1", "black", [] ],
+    [ "pot_fuel:SIG", "esp:6", "green", [] ],
+
+    [ "esp:3V3.1", "pot_rpm:VCC", "red", [] ],
+    [ "pot_rpm:GND", "esp:GND.1", "black", [] ],
+    [ "pot_rpm:SIG", "esp:7", "green", [] ]
+  ],
+  "serialMonitor": {
+    "display": "always",
+    "collapse": false
+  }
+}

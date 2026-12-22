@@ -1,0 +1,11 @@
+# Local build toolchain and ESP32 core (large, not source)
+.arduino/
+tools/arduino-cli
+tools/arduino-ctags/
+
+# Local browser profile used for UI screenshots
+.chrome-preview/
+
+# OS noise
+.DS_Store
+*.log
